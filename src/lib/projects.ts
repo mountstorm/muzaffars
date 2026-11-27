@@ -89,41 +89,6 @@ export const projects: Project[] = [
     tags: ['Python', 'pandas', 'scikit-learn', 'Monte Carlo', 'matplotlib']
   },
   {
-    id: 'ucl-predictor',
-    status: 'Live',
-    title: 'UCL 2026-27 Predictor',
-    description:
-      'Built a Monte Carlo model of the 2026-27 Champions League that locks in every real result and plays out the rest of the season 50,000 times, from the league phase to the final in Madrid. Dixon-Coles goals, Elo ratings that keep learning inside each simulated season, and results pulled from ESPN by a GitHub Action that cross-checks the standings before it reruns the model. Plain Python, no dependencies.',
-    imagePath: '/images/projects/ucl-predictor.jpg',
-    link: 'https://github.com/mountstorm/ucl-2026-27-prediction',
-    secondaryLink: 'https://ucl-2026-27-odds.vercel.app',
-    secondaryButtonText: 'Open the live odds',
-    tags: ['Python', 'Monte Carlo', 'Dixon-Coles', 'Elo', 'GitHub Actions']
-  },
-  {
-    id: 'ufc-predictor',
-    status: 'Live',
-    title: 'Fight Card Predictor',
-    description:
-      'Built a stats-only UFC predictor: six weighted angles (record quality, recent form, competition level, physicals, layoff and finishing matchup) combine as log-odds into win, method and round probabilities for every bout. Betting odds are not an input; the market sits beside the model so you can see where they disagree. I grade each card after it runs. UFC Vegas 124 went 8/13, against 8/12 for the betting favourite.',
-    imagePath: '/images/projects/ufc-predictor.jpg',
-    link: 'https://github.com/mountstorm/ufc-predictor',
-    secondaryLink: 'https://fight-card-predictor.vercel.app',
-    secondaryButtonText: 'Open the predictor',
-    tags: ['JavaScript', 'Node.js', 'Probability', 'Brier score', 'Zero dependencies']
-  },
-  {
-    id: 'leakbusters',
-    status: 'Live',
-    title: 'LeakBusters',
-    description:
-      'Built a secrets scanner for the places AI-era projects actually leak keys: Jupyter cell outputs, MCP agent configs, NEXT_PUBLIC_ variables that ship to the browser, and git history. A regex and entropy pass finds candidates, then a local Ollama agent investigates each one with tools while only ever seeing redacted values. Severity is computed in code, so a prompt-injected comment cannot talk a live key down. Against a gitleaks-style baseline, precision on real leaks rose from 46% to 75% before the LLM step.',
-    imagePath: '/images/projects/leakbusters.svg',
-    imageFit: 'contain',
-    link: 'https://github.com/mountstorm/leakbusters',
-    tags: ['Python', 'Ollama', 'LLM agents', 'Security', 'Git']
-  },
-  {
     id: 'whosponsors',
     headline:
       'A searchable database of which US employers actually sponsor H-1B visas, built from raw USCIS filings.',
