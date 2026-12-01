@@ -17,8 +17,8 @@ export default function SelectedWork() {
 
         <ul className="mt-14 space-y-8">
           {featuredProjects.map((project, i) => (
-            <Reveal as="li" key={project.id} delay={i * 60}>
-              <article className="glass glass-panel glass-hover grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10">
+            <Reveal as="li" key={project.id}>
+              <article className="group glass glass-panel glass-hover grid transition-transform duration-500 hover:-translate-y-1 items-center gap-8 p-6 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10">
                 <div
                   className={`glass-media relative aspect-[16/11] w-full bg-[var(--surface-2)] ${
                     i % 2 ? 'lg:order-2' : ''
@@ -29,7 +29,7 @@ export default function SelectedWork() {
                     alt=""
                     fill
                     sizes="(max-width: 1024px) 100vw, 560px"
-                    className={`transition-transform duration-700 ease-out hover:scale-[1.03] ${
+                    className={`transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
                       project.imageFit === 'contain'
                         ? 'bg-white object-contain p-8'
                         : 'object-cover'

@@ -41,7 +41,7 @@ export default function GalleryPage() {
           <Reveal
             as="li"
             key={p.src}
-            delay={(i % 4) * 50}
+           
             className={p.span ?? ''}
           >
             <figure className="glass-media group relative h-full w-full">

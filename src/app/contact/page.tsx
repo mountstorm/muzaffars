@@ -60,7 +60,7 @@ export default function ContactPage() {
           </dl>
         </Reveal>
 
-        <Reveal delay={80}>
+        <Reveal>
           <ContactForm />
         </Reveal>
       </div>

@@ -38,7 +38,7 @@ export default function AboutPage() {
           </div>
         </Reveal>
 
-        <Reveal delay={80}>
+        <Reveal>
           <div className="space-y-8">
             <div>
               <p className="label">What I work on</p>
@@ -87,7 +87,7 @@ export default function AboutPage() {
         <SectionHead index="—" label="Timeline" title="Timeline" />
         <ol className="mt-14 space-y-12">
           {timeline.map((role, i) => (
-            <Reveal as="li" key={role.title + role.year} delay={(i % 3) * 50}>
+            <Reveal as="li" key={role.title + role.year}>
               <div className="glass glass-panel my-4 grid gap-4 p-6 lg:grid-cols-[14rem_1fr] lg:gap-12 lg:p-9">
                 <p className="mono text-[0.82rem] tabular-nums text-[var(--faint)]">
                   {role.year}
@@ -147,7 +147,7 @@ export default function AboutPage() {
         />
         <div className="mt-14 space-y-12">
           {skillGroups.map((group, gi) => (
-            <Reveal key={group.label} delay={gi * 60}>
+            <Reveal key={group.label}>
               <div className="glass glass-panel my-4 grid gap-4 p-6 lg:grid-cols-[14rem_1fr] lg:gap-12 lg:p-9">
                 <p className="label">{group.label}</p>
                 <ul className="space-y-3">
