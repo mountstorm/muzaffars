@@ -1,5 +1,5 @@
 import Reveal from '@/components/site/Reveal';
-import { Shell, SectionHead, Button } from '@/components/site/ui';
+import { SectionHead, Button } from '@/components/site/ui';
 import { roles, education, leadership } from '@/lib/resume';
 
 const ORDER = [
@@ -8,9 +8,17 @@ const ORDER = [
   'Computer Science Teaching Assistant'
 ];
 
-export default function Experience() {
-  const shown = ORDER.map((t) => roles.find((r) => r.title === t)!);
+const ITEMS = [
+  ...ORDER.map((t) => roles.find((r) => r.title === t)!).map((r) => ({
+    year: r.year,
+    title: r.title,
+    org: r.company,
+    bullets: r.bullets.slice(0, 3)
+  })),
+  ...leadership.map((e) => ({ year: e.year, title: e.title, org: e.organization, bullets: e.bullets }))
+];
 
+export default function Experience() {
   return (
     <section
       id="experience"
@@ -26,28 +34,35 @@ export default function Experience() {
         />
 
         <ol className="mt-16 space-y-14">
-          {shown.map((role, i) => (
-            <Reveal as="li" key={role.title} delay={i * 60}>
+          {ITEMS.map((item) => (
+            <Reveal as="li" key={item.title}>
               <div className="grid gap-4 border-t border-[var(--glass-hairline)] pt-8 lg:grid-cols-[14rem_1fr] lg:gap-12">
                 <div>
                   <p className="mono text-[0.82rem] tabular-nums text-[var(--faint)]">
-                    {role.year}
+                    {item.year}
                   </p>
-                  {role.company.startsWith('C Spire') && (
-                    <p className="label mt-2 text-[var(--leaf)]">
-                      Return offer
-                    </p>
+                  {item.org.startsWith('C Spire') && (
+                    <p className="label mt-2 text-[var(--leaf)]">Return offer</p>
                   )}
                 </div>
-                <div>
-                  <h3 className="text-[1.25rem] font-medium">{role.title}</h3>
-                  <p className="mt-1 text-[var(--muted)]">{role.company}</p>
+                <details open className="group">
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                    <span>
+                      <h3 className="text-[1.25rem] font-medium transition-colors group-hover:text-[var(--accent)]">
+                        {item.title}
+                      </h3>
+                      <span className="mt-1 block text-[var(--muted)]">{item.org}</span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="mt-1 text-[var(--faint)] transition-transform duration-300 group-open:rotate-180"
+                    >
+                      ▾
+                    </span>
+                  </summary>
                   <ul className="measure mt-5 space-y-3">
-                    {role.bullets.slice(0, 3).map((b) => (
-                      <li
-                        key={b}
-                        className="flex gap-3 leading-relaxed text-[var(--muted)]"
-                      >
+                    {item.bullets.map((b) => (
+                      <li key={b} className="flex gap-3 leading-relaxed text-[var(--muted)]">
                         <span
                           aria-hidden="true"
                           className="mt-[0.7em] inline-block h-px w-3 shrink-0 bg-[var(--rule-strong)]"
@@ -56,35 +71,7 @@ export default function Experience() {
                       </li>
                     ))}
                   </ul>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-
-          {leadership.map((entry) => (
-            <Reveal as="li" key={entry.title} delay={180}>
-              <div className="grid gap-4 border-t border-[var(--glass-hairline)] pt-8 lg:grid-cols-[14rem_1fr] lg:gap-12">
-                <p className="mono text-[0.82rem] tabular-nums text-[var(--faint)]">
-                  {entry.year}
-                </p>
-                <div>
-                  <h3 className="text-[1.25rem] font-medium">{entry.title}</h3>
-                  <p className="mt-1 text-[var(--muted)]">{entry.organization}</p>
-                  <ul className="measure mt-5 space-y-3">
-                    {entry.bullets.map((b) => (
-                      <li
-                        key={b}
-                        className="flex gap-3 leading-relaxed text-[var(--muted)]"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-[0.7em] inline-block h-px w-3 shrink-0 bg-[var(--rule-strong)]"
-                        />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                </details>
               </div>
             </Reveal>
           ))}

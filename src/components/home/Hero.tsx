@@ -67,13 +67,13 @@ export default function Hero() {
 
         {/* Portrait */}
         <div
-          className="rise relative mx-auto w-full max-w-[460px] lg:mx-0"
+          className="group rise relative mx-auto w-full max-w-[460px] lg:mx-0"
           style={{ '--d': '160ms' } as React.CSSProperties}
         >
-          {/* The blue block echoes the wall behind him. */}
+          {/* The blue block echoes the wall behind him; it slides away on hover so the photo lifts. */}
           <div
             aria-hidden="true"
-            className="absolute -left-4 -top-4 h-full w-full rounded-[var(--r-media)] bg-[var(--accent)] opacity-90 lg:-left-6 lg:-top-6"
+            className="absolute -left-4 -top-4 h-full w-full rounded-[var(--r-media)] bg-[var(--accent)] opacity-90 transition-transform duration-500 ease-out group-hover:translate-x-2 group-hover:translate-y-2 lg:-left-6 lg:-top-6"
           />
           <div className="glass-media relative aspect-[4/5] w-full">
             <Image
