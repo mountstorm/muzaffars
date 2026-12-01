@@ -262,6 +262,12 @@
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
     }
+    /* Section titles unmask top-down while rising, a beat after their label. */
+    .reveal-head {
+      animation: wipe linear both, rise linear both;
+      animation-timeline: view();
+      animation-range: entry 15% entry 90%;
+    }
   }
 }
 

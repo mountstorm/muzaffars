@@ -22,14 +22,14 @@ export function SectionHead({
   return (
     <div className="pt-2">
       <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
-        <p className="label">
+        <p className="label reveal">
           <span className="text-[var(--accent)]">{index}</span>
           <span aria-hidden="true"> — </span>
           {label}
         </p>
         {action}
       </div>
-      <h2 className="display mt-4 text-[clamp(2rem,5vw,3.25rem)]">{title}</h2>
+      <h2 className="display reveal-head mt-4 text-[clamp(2rem,5vw,3.25rem)]">{title}</h2>
       {lede && (
         <p className="measure mt-4 text-[1.0625rem] leading-relaxed text-[var(--muted)]">
           {lede}
