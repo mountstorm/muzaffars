@@ -6,6 +6,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import Header from '@/components/site/Header';
 import Footer from '@/components/site/Footer';
+import AmbientShader from '@/components/site/AmbientShader';
 import { SITE, abs } from '@/lib/site';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
@@ -105,7 +106,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         >
           Skip to content
         </a>
-        <div className="ambient" aria-hidden="true" />
+        <div className="ambient" aria-hidden="true">
+          <AmbientShader />
+        </div>
         <Header />
         <main id="content">{children}</main>
         <Footer />

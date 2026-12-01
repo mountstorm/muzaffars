@@ -332,6 +332,11 @@
   background-color: var(--bg);
 }
 
+/* Once the WebGL field is drawing, it replaces the static gradients. */
+.ambient:has(> [data-live]) {
+  background: var(--bg);
+}
+
 @layer components {
   .glass {
     position: relative;
@@ -410,6 +415,9 @@
 @media (prefers-reduced-transparency: reduce) {
   .ambient {
     background: var(--bg);
+  }
+  .ambient-shader {
+    display: none;
   }
   .glass,
   .glass-strong {
