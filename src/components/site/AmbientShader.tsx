@@ -29,7 +29,7 @@ float glow(vec2 p, vec2 c, float r, float s) {
 
 // Paints colour c over what is there (premultiplied alpha).
 vec4 over(vec4 dst, vec4 c, float w) {
-  float a = c.a * w * 1.3; // a touch stronger than the CSS field, so the motion reads
+  float a = c.a * w * 1.8; // stronger than the CSS field, so the motion reads
   return vec4(c.rgb * a + dst.rgb * (1.0 - a), a + dst.a * (1.0 - a));
 }
 
@@ -106,7 +106,7 @@ export default function AmbientShader() {
     const t0 = performance.now() - 40_000; // start mid-drift, not at the symmetric t=0 pose
     let raf = 0;
     const frame = (now: number) => {
-      gl.uniform1f(u('t'), (now - t0) / 1000);
+      gl.uniform1f(u('t'), (now - t0) / 500); // 2x real time: one drift cycle is ~30 s
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (!still) raf = requestAnimationFrame(frame); // rAF already pauses in hidden tabs
     };
