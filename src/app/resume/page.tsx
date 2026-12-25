@@ -68,9 +68,6 @@ export default function ResumePage() {
           <Download size={16} aria-hidden="true" className="mr-2" />
           Download PDF
         </Button>
-        <p className="mono text-[0.85rem] text-[var(--muted)]">
-          {SITE.availability}
-        </p>
       </div>
 
       <Reveal>

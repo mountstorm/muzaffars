@@ -8,9 +8,7 @@ export const SITE = {
   email: 'mkhaydar@go.olemiss.edu',
   github: 'https://github.com/mountstorm',
   linkedin: 'https://www.linkedin.com/in/muzaffar-',
-  location: 'Oxford, MS',
-  // Shown on /resume and in the homepage intro (public/knight/index.html).
-  availability: 'Incoming Technology Intern at Capital One · S27'
+  location: 'Oxford, MS'
 } as const;
 
 /** Absolute URL for a site-relative path. */

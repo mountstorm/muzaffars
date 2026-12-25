@@ -6,7 +6,6 @@ const routes = [
   { path: '', priority: 1 },
   { path: '/about', priority: 0.9 },
   { path: '/projects', priority: 0.9 },
-  { path: '/resume', priority: 0.8 },
   { path: '/gallery', priority: 0.6 },
   { path: '/contact', priority: 0.6 }
 ];

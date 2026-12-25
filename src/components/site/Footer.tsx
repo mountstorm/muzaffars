@@ -31,7 +31,6 @@ export default function Footer() {
               {[
                 ['/projects', 'Projects'],
                 ['/about', 'About'],
-                ['/resume', 'Resume'],
                 ['/gallery', 'Gallery'],
                 ['/contact', 'Contact']
               ].map(([href, label]) => (

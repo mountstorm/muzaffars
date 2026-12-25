@@ -66,7 +66,6 @@ export default function NotFound() {
         <p>
           <a href="/">Back to the board</a>
           <a href="/#projects">Projects</a>
-          <a href="/resume">Resume</a>
         </p>
       </div>
     </div>
