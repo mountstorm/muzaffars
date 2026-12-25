@@ -19,7 +19,7 @@ export const education = {
   dates: 'Aug. 2024 – May 2028',
   location: 'Oxford, MS',
   highlights: [
-    'GPA 3.87/4.0',
+    'GPA 3.89/4.0',
     "Chancellor's Roll, all semesters",
     'Sally McDonnell Barksdale Honors College (top 5%)'
   ],
@@ -38,7 +38,7 @@ export const roles: Role[] = [
     company: education.school,
     location: education.location,
     description:
-      "GPA 3.87/4.0, Chancellor's Roll every semester, Sally McDonnell Barksdale Honors College (top 5%).",
+      "GPA 3.89/4.0, Chancellor's Roll every semester, Sally McDonnell Barksdale Honors College (top 5%).",
     bullets: education.highlights
   },
   {

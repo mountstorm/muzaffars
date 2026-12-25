@@ -8,11 +8,14 @@ import ThemeToggle from './ThemeToggle';
 
 const NAV = [
   { href: '/projects', label: 'Projects' },
-  { href: '/#experience', label: 'Experience' },
+  { href: '/#work', label: 'Work' },
   { href: '/about', label: 'About' },
   { href: '/resume', label: 'Resume' },
   { href: '/contact', label: 'Contact' }
 ];
+
+// The homepage is a static page outside the Next router, so it needs a full page load.
+const linkFor = (href: string) => (href.startsWith('/#') ? 'a' : Link);
 
 export default function Header() {
   const pathname = usePathname();
@@ -42,18 +45,19 @@ export default function Header() {
           lifted ? '' : 'shadow-none'
         }`}
       >
-        <Link
+        <a
           href="/"
           className="display shrink-0 text-[1.35rem] tracking-[-0.02em] text-[var(--ink)]"
         >
           Muzaffar Khaydarov
-        </Link>
+        </a>
 
         <nav aria-label="Main" className="ml-auto hidden items-center md:flex">
           {NAV.map(({ href, label }) => {
-            const active = href !== '/#experience' && pathname === href;
+            const active = pathname === href;
+            const A = linkFor(href);
             return (
-              <Link
+              <A
                 key={href}
                 href={href}
                 aria-current={active ? 'page' : undefined}
@@ -70,7 +74,7 @@ export default function Header() {
                     className="absolute inset-x-4 bottom-2 h-px bg-[var(--accent)]"
                   />
                 )}
-              </Link>
+              </A>
             );
           })}
         </nav>
@@ -85,7 +89,11 @@ export default function Header() {
             aria-label={open ? 'Close menu' : 'Open menu'}
             className="inline-flex h-11 w-11 items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] md:hidden"
           >
-            {open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
+            {open ? (
+              <X size={19} aria-hidden="true" />
+            ) : (
+              <Menu size={19} aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
@@ -96,15 +104,18 @@ export default function Header() {
           aria-label="Main"
           className="glass glass-panel mx-auto mt-2 max-w-[1240px] px-5 py-1 md:hidden"
         >
-          {NAV.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className="flex min-h-[52px] items-center border-b border-[var(--glass-hairline)] text-[1.05rem] text-[var(--ink)] last:border-b-0"
-            >
-              {label}
-            </Link>
-          ))}
+          {NAV.map(({ href, label }) => {
+            const A = linkFor(href);
+            return (
+              <A
+                key={href}
+                href={href}
+                className="flex min-h-[52px] items-center border-b border-[var(--glass-hairline)] text-[1.05rem] text-[var(--ink)] last:border-b-0"
+              >
+                {label}
+              </A>
+            );
+          })}
         </nav>
       )}
     </header>

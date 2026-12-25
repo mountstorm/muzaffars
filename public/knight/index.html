@@ -1,0 +1,460 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Muzaffar Khaydarov · Knight Studies</title>
+<meta name=description content="Muzaffar Khaydarov. Incoming Technology Intern at Capital One · S27. Computer science at Ole Miss. Projects, work and research, told through real chess games.">
+<link rel=canonical href="https://muzaffarkhaydarov.com/">
+<meta property=og:type content=website><meta property=og:url content="https://muzaffarkhaydarov.com/"><meta property=og:title content="Muzaffar Khaydarov"><meta property=og:description content="Computer science at Ole Miss. Incoming Technology Intern at Capital One · S27"><meta property=og:image content="https://muzaffarkhaydarov.com/knight/og.png"><meta property=og:image:width content=1200><meta property=og:image:height content=630><meta name=twitter:card content=summary_large_image>
+<link rel="icon" href="/knight/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/knight/favicon.svg"><link rel="apple-touch-icon" href="/knight/apple-touch-icon.png">
+<link rel=preconnect href="https://fonts.gstatic.com" crossorigin><link rel=preload href="/knight/pieces.ttf" as=font type="font/ttf" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Muzaffar Khaydarov","url":"https://muzaffarkhaydarov.com","email":"mailto:mkhaydar@go.olemiss.edu","image":"https://muzaffarkhaydarov.com/images/portrait.webp","alumniOf":{"@type":"CollegeOrUniversity","name":"University of Mississippi","sameAs":"https://olemiss.edu"},"sameAs":["https://github.com/mountstorm","https://www.linkedin.com/in/muzaffar-"]}</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Grenze+Gotisch:wght@400..700&display=swap');
+@font-face{font-family:Chess;src:url(/knight/pieces.ttf)}
+*{box-sizing:border-box}body{--paper:#FAF6ED;--ink:#00040D;--line:#00040D40;--mute:#48494F;--size:min(46vw,69dvh,670px);margin:0;background:var(--paper);color:var(--ink);font:21px/1.22 Book,Georgia,serif;overflow:hidden}body.night{--paper:#00040D;--ink:#FAF6ED;--line:#FAF6ED50;--mute:#C4C1BA}
+button,a{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-underline-offset:5px}button:hover:not(:disabled),a:hover{text-decoration:underline}button:disabled{opacity:.32;cursor:default}header,footer,.row{display:flex;align-items:center;gap:28px}header{justify-content:flex-end;font-size:18px;padding:0 5vw;height:9dvh}header button,footer button{min-height:40px}header button{display:flex;align-items:center;gap:8px}header svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+main{display:grid;grid-template-columns:var(--size) minmax(0,390px);gap:7vw;justify-content:center;align-items:center;height:80dvh;padding:0 5vw}
+#frame{width:var(--size);height:var(--size);position:relative;isolation:isolate;font-size:calc(var(--size)/10)}
+.board{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);outline:1px solid var(--ink);background:var(--paper)}
+.cell,.horse{position:relative;display:grid;place-items:center;font:1em/1 Chess;min-width:0;min-height:0}
+.dark{background:repeating-linear-gradient(132deg,transparent 0 2px,var(--mute) 2px 2.85px,transparent 2.85px 4px)}
+.piece{position:relative;display:grid;place-items:center;-webkit-text-stroke:calc(var(--size)*.005) var(--paper);paint-order:stroke fill}
+.piece:after{content:attr(data-face);position:absolute;color:var(--ink);-webkit-text-stroke:0}
+.white{color:var(--paper)}
+.horse{position:absolute;width:12.5%;height:12.5%;z-index:5;pointer-events:none;filter:drop-shadow(0 2px 1px #0002)}
+.target:before,.landing:before{content:'';position:absolute;inset:0;background:var(--tone);opacity:.23}
+.target:after{content:'';position:absolute;bottom:3%;height:9%;width:9%;border-radius:100%;background:var(--tone);box-shadow:0 0 0 1px var(--paper)}
+.target:hover:before,.target.chosen:before{opacity:.65}.target:hover .piece{transform:translateY(-5%)}.target:hover{text-decoration:none!important}
+.badge{position:absolute;top:-12%;right:-12%;border-radius:50%;background:var(--tone);color:white;font:bold .39em/1 Georgia;display:grid;place-items:center;width:46%;height:46%;box-shadow:0 0 0 2px var(--paper)}
+small,.caption{color:var(--mute);font-size:18px}h1{font:normal clamp(38px,4.8vw,76px)/.97 Book;letter-spacing:-.045em;margin:15px 0 19px}p{margin:12px 0 22px;max-width:34ch}.caption{margin-top:18px;display:block}#info{max-height:76dvh;overflow:auto;padding:6px 3px}.row{gap:12px}.move{font-size:27px}.rule{width:100%;height:1px;background:var(--line);margin:22px 0}.hint{font-style:italic;color:var(--mute)}.key{font:1.4em Chess}#info button{font-size:17px;text-decoration:underline;text-underline-offset:4px}footer{height:11dvh;justify-content:center;gap:32px}footer span{font-size:17px;color:var(--mute);font-variant-numeric:tabular-nums}#game{font-size:17px;display:block;margin-top:9px}#info .title{font-size:clamp(34px,4vw,58px)}[hidden]{display:none!important}
+@media(max-width:760px),(max-aspect-ratio:4/5){body{--size:min(84vw,47dvh);font-size:18px}header{height:7dvh;justify-content:center;font-size:16px}main{display:flex;flex-direction:column;height:84dvh;gap:2.5dvh;padding:0 6vw;justify-content:center}#frame{flex:none}#info{width:min(100%,460px);max-height:calc(80dvh - var(--size));text-align:center;padding:3px;scrollbar-width:thin}h1,#info .title{font-size:clamp(27px,4.6dvh,42px);margin:6px 0}p{margin:7px auto 10px}.rule{margin:10px 0}.row{justify-content:center}.move{font-size:21px}small,.caption,#info button{font-size:16px}.caption{margin-top:6px}footer{height:9dvh;gap:20px}.dark{background-size:auto}}
+@media(max-height:500px) and (orientation:landscape){body{--size:67dvh;font-size:16px}main{display:grid;grid-template-columns:var(--size) 42vw;gap:5vw}#info{max-height:74dvh;text-align:left}h1,#info .title{font-size:30px;margin:6px 0}.rule{margin:8px 0}.row{justify-content:start}p{margin:5px 0}header,footer{font-size:16px}}
+.night .piece{color:#00040D;-webkit-text-stroke-color:#FAF6ED}.night .piece:after{color:#00040D}.night .piece.white{color:#FAF6ED}.night .piece.white:after{-webkit-text-stroke:0;color:#00040D}.night .target:before{opacity:.54}.night .target.chosen:before{opacity:.9}header,footer{position:relative;z-index:10}.target:focus-visible{outline:3px solid var(--tone);outline-offset:-3px}header strong{margin-right:auto;font:normal clamp(22px,2.3vw,36px)/1 Book;letter-spacing:-.035em}header{gap:22px}
+#info h1{font-size:clamp(40px,4.2vw,68px);margin:8px 0 20px}
+#info .pick{display:flex;align-items:center;width:100%;gap:16px;text-decoration:none;font-size:22px;min-height:53px;border-top:1px solid var(--line);text-align:left}
+.pick .key{width:36px;text-align:center;font-size:27px}.pick i{margin-left:auto;color:var(--mute);font-size:18px}.pick.on,.pick:hover,.pick:focus-visible{background:color-mix(in srgb,var(--tone) 15%,transparent)}
+#info .pick:disabled{opacity:1}#description{font-size:19px;margin:12px 0;line-height:1.3}#description:empty{display:none}
+.gamebar{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:14px}.gamebar .move{font-size:23px}#info #game{margin:0}.caption{margin-top:8px}.target.preview:before{opacity:.62}.cell{touch-action:manipulation}
+@media(max-width:760px){header{gap:12px;padding:0 4vw}header strong{font-size:clamp(16px,4.7vw,23px)}header button{gap:4px;font-size:15px}header svg{width:15px}body{--size:min(80vw,42dvh)}#info h1{font-size:30px;margin:2px 0 6px}#info .pick{font-size:17px;min-height:35px;gap:8px}.pick .key{font-size:20px}.pick i{font-size:15px}#description{font-size:16px;margin:5px 0}.gamebar{padding-top:5px}.gamebar .move{font-size:18px}.caption{margin-top:3px}main{gap:1.4dvh}footer{gap:18px}#info{max-height:calc(82dvh - var(--size))}}
+@media(max-height:500px) and (orientation:landscape){body{--size:65dvh}#info{max-height:74dvh}}
+header nav{display:flex;align-items:center;gap:clamp(14px,2vw,35px);margin-right:auto;font-size:19px}
+header nav a{text-decoration:none;color:var(--mute);padding:7px 0}
+header nav a[aria-current],header nav a:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+@media(max-width:1080px){header{display:grid;grid-template-columns:1fr auto auto;height:100px;gap:0 12px;align-content:center}header nav{grid-row:2;grid-column:1/-1;margin:auto;gap:4vw}main{height:calc(90dvh - 100px)}footer{height:10dvh}#info{max-height:calc(88dvh - 100px)}}
+@media(max-width:760px){header{height:84px}header nav{width:100%;font-size:clamp(14px,3.9vw,18px);gap:0;justify-content:space-between}header button{gap:3px}main{height:calc(91dvh - 84px)}footer{height:9dvh}#info{max-height:calc(89dvh - 84px - var(--size))}body{--size:min(81vw,40dvh)}}
+@media(max-height:500px) and (orientation:landscape){header{height:70px}body{--size:min(42vw,60dvh)}#info{max-height:calc(90dvh - 72px)}main{height:calc(90dvh - 70px)}}
+#frame .coords{position:absolute;display:grid;place-items:center;color:var(--mute);font:clamp(13px,calc(var(--size)*.031),20px)/1 Georgia,serif;pointer-events:none}
+.files{top:calc(100% + 6px);width:100%;grid-template-columns:repeat(8,1fr)}
+.ranks{right:calc(100% + 7px);height:100%;grid-template-rows:repeat(8,1fr)}
+@media(max-width:760px) and (orientation:portrait){main{gap:26px}#info{max-height:calc(90dvh - 110px - var(--size))}}
+@media(max-height:500px) and (orientation:landscape){body{--size:min(40vw,54dvh)}}
+#name{display:block;font:inherit;white-space:nowrap}#name:hover{text-decoration:none}#name:hover em{text-decoration:underline}
+@media(max-width:760px){#sound,#light{font-size:14px}header{gap:0 6px}#sound svg,#light svg{display:none}}
+html{overflow:hidden}#sound,#light{white-space:nowrap;touch-action:manipulation}#info{min-height:0;overscroll-behavior:contain}#frame{flex-shrink:0}
+@media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:4/5) and (min-width:761px){
+body{--size:min(81vw,40dvh,480px);--head:84px;--foot:clamp(42px,7dvh,68px)}
+header{height:var(--head);padding:0 4vw;gap:0 10px}
+header strong{font-size:clamp(16px,4.8vw,27px)}
+header nav a{min-height:38px;display:grid;place-items:center}
+main{height:calc(100dvh - var(--head) - var(--foot));gap:27px;padding:0 5vw;display:flex;flex-direction:column}
+#info{width:min(100%,520px);max-height:calc(100dvh - var(--head) - var(--foot) - var(--size) - 31px);flex-shrink:1}
+footer{height:var(--foot);gap:clamp(12px,5vw,32px)}
+#info .pick{min-height:clamp(35px,4.8dvh,48px)}#info #game{min-height:33px}
+}
+@media(max-width:360px){header{padding:0 3vw;gap:0 5px}header nav{font-size:14px}footer{font-size:16px}header strong{font-size:15px}}
+@media(orientation:landscape) and (max-height:600px){body{--size:min(42vw,56dvh)}main{display:grid;grid-template-columns:var(--size) minmax(0,42vw);gap:6vw;height:calc(100dvh - 115px)}header{height:73px}footer{height:42px}#info{max-height:calc(100dvh - 118px)}#info .pick{min-height:34px;font-size:17px}#info h1{font-size:30px;margin:2px 0 6px}}
+@media(max-width:760px) and (max-height:735px) and (orientation:portrait){
+body{--size:min(76vw,37dvh)}
+#info .pick{display:inline-flex;width:50%;font-size:15px;gap:3px;vertical-align:top;min-height:36px;padding:0 3px}
+#info .pick .key{width:20px;font-size:17px}#info .pick i{display:none}
+#info h1{font-size:25px;margin:0 0 4px}#info small,.caption{font-size:14px}
+.gamebar{padding:0}#info #game{font-size:14px}#info .caption{margin:0}
+}
+/* opening overview, first-move prompt */
+button:disabled{pointer-events:none}
+body.waiting{cursor:pointer}
+#hint{position:absolute;top:calc(100% + 27px);left:0;right:0;text-align:center;font-size:16px;font-style:italic;color:var(--mute);pointer-events:none}
+#info a.open{white-space:nowrap}
+#facts{list-style:none;margin:0;padding:0}
+#facts button{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:4px 0;border-top:1px solid var(--line);text-align:left;text-decoration:none;font-size:18px;line-height:1.18}
+#facts button:hover,#facts button.on{background:color-mix(in srgb,var(--mark) 15%,transparent)}
+#facts li.later{visibility:hidden}
+#facts .key{flex:0 0 32px;text-align:center;font-size:25px}
+#facts i{margin-left:auto;flex:0 0 72px;text-align:right;color:var(--mute);font-size:15px;line-height:1.2}
+#facts i b{display:block;font-weight:500;color:color-mix(in srgb,var(--mark) 82%,var(--ink))}
+#info h1.full{font-size:clamp(34px,3.2vw,46px);white-space:nowrap;margin:4px 0 14px}
+#info.opening .gamebar{margin-top:0}
+.spot{z-index:4}
+@media(min-width:761px) and (max-height:830px){#facts button{font-size:16.5px;min-height:43px;padding:2px 0}#info.opening .gamebar{padding-top:6px}#info h1.full{margin-bottom:8px}#info.opening .caption{margin-top:2px}}
+@media(min-width:761px) and (max-height:700px){.gamebar{padding-top:6px}.caption{margin-top:0}#facts button{font-size:15.5px;line-height:1.1;min-height:36px;padding:1px 0}#facts .key{font-size:21px}#facts i{font-size:13.5px;line-height:1.1}#info h1.full{font-size:36px!important;margin:0 0 5px}#info.opening #game{min-height:32px!important}#info.opening .gamebar{padding-top:2px}#info.opening .caption{margin-top:0;font-size:16px}}
+@media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:4/5){#info.hinted{padding-top:20px}#info.opening{padding-top:44px}}
+@media(max-width:380px){#info h1.full{font-size:36px!important}#hint{top:calc(100% + 22px);left:-26px;right:-8px;font-size:14px;line-height:1.1}}
+/* chess-site-fixes.css */
+body{font-family:Alegreya,Georgia,serif!important;font-variant-numeric:lining-nums}
+header strong,header strong *{font-family:Alegreya,Georgia,serif!important;font-weight:400!important;letter-spacing:-.02em!important}
+#info h1,#info .title{font-family:'Grenze Gotisch',Alegreya,serif!important;font-weight:500!important;letter-spacing:-.01em!important;line-height:1!important}
+#game{min-height:44px!important}
+#info a{padding-block:10px}
+#intro{position:absolute;top:9dvh;left:5vw;right:5vw;z-index:9;margin:0!important;max-width:none;display:flex;align-items:baseline;gap:24px;font-size:17px;line-height:1.3}
+#intro a{color:inherit;text-underline-offset:4px;padding-block:11px;margin-block:-11px}
+#intro a:first-of-type{margin-left:auto}
+@media (max-width:1080px){#intro{top:96px}}
+@media (min-width:761px) and (min-height:601px) and (max-height:760px){#info .pick{min-height:44px!important}#info h1{font-size:46px!important}}
+@media (max-width:760px),(max-aspect-ratio:4/5),(orientation:landscape) and (max-height:600px){
+ html{overflow:hidden auto!important;height:auto!important}
+ body{overflow:visible!important;height:auto!important;min-height:100dvh;font-size:19px!important;display:flex;flex-direction:column}
+ header{height:auto!important;padding:10px 20px 2px!important;flex-wrap:wrap;gap:0 14px!important}
+ header strong{font-size:22px!important}
+ header button{min-height:44px!important;font-size:16px!important}
+ header nav{order:3;width:100%!important;font-size:17px!important}
+ header nav a{min-height:44px!important;display:grid!important;place-items:center}
+ #intro{position:static;padding:2px 20px 0;gap:0 20px;flex-wrap:wrap}
+ #intro span{flex-basis:100%}
+ #intro a{min-height:44px;padding-block:0;margin-block:0;display:grid;place-items:center}
+ #intro a:first-of-type{margin-left:0}
+ main{height:auto!important;flex:1;padding:10px 20px 28px!important}
+ #info{max-height:none!important;overflow:visible!important}
+ #info .pick{display:flex!important;width:100%!important;min-height:48px!important;font-size:19px!important;gap:10px!important}
+ #info .pick i{display:block!important;font-size:16px!important}
+ #info .pick .key{width:32px!important;font-size:22px!important}
+ #info h1{font-size:42px!important}
+ #info small,#info .caption,#game{font-size:16px!important}
+ #info p{margin:8px 0 12px!important;max-width:none!important;font-size:18px!important}
+ #description{font-size:18px!important}
+ footer{position:sticky!important;bottom:0;height:56px!important;background:var(--paper);border-top:1px solid var(--line)}
+ footer button{min-height:44px!important}
+}
+@media (max-width:760px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ body{--size:min(calc(100vw - 60px),520px)!important}
+ main{display:flex!important;flex-direction:column!important;align-items:center;justify-content:flex-start!important;gap:36px!important}
+ #info{width:100%!important;max-width:520px;text-align:left!important}
+}
+@media (max-width:350px){header nav{font-size:15px!important}header strong{font-size:18px!important}header button{font-size:14px!important}header{padding-inline:14px!important}#intro{padding-inline:14px;font-size:16px}}
+@media (orientation:landscape) and (max-height:600px){
+ body{--size:min(40vw,calc(100dvh - 160px))!important}
+ header{display:flex!important;flex-wrap:nowrap!important;padding:0 20px!important;gap:12px!important}
+ header strong{font-size:18px!important;white-space:nowrap}
+ header nav{order:0!important;width:auto!important;margin:0 auto!important;font-size:15px!important;gap:12px!important}
+ header button{font-size:14px!important;white-space:nowrap}
+ header svg{display:none!important}
+ #intro{flex-wrap:nowrap;align-items:center;font-size:15px;padding-top:0}
+ #intro span{flex-basis:auto}
+ #intro a:first-of-type{margin-left:auto}
+ main{display:grid!important;grid-template-columns:var(--size) minmax(0,1fr)!important;gap:44px!important;align-items:start!important;padding:4px 20px 28px 44px!important}
+ #info{text-align:left!important}
+ footer{height:44px!important}
+}
+@media (orientation:landscape) and (max-height:600px) and (max-width:620px){
+ header{padding:0 12px!important;gap:8px!important}
+ header strong{font-size:15px!important}
+ header nav{gap:8px!important;font-size:14px!important}
+ #intro{padding-inline:12px}
+}
+</style>
+<noscript><style>#frame,footer,header button{display:none}main{display:block!important}#facts li.later{visibility:visible}</style></noscript>
+<body><script>(t=>{if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.body.classList.add('night')})((()=>{try{return localStorage.getItem('theme')}catch{}})())</script>
+<header><strong><button id="name" aria-label="Muzaffar Khaydarov, play the opening">Muzaffar <em>Khaydarov</em></button></strong><nav aria-label="Portfolio boards"><a href="#projects">Projects</a><a href="#work">Work</a><a href="#academia">Academia</a><a href="#education">Education</a><a href="#contact">Contact</a></nav><button id=sound aria-pressed=true><svg viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z"/><path id=wave d="M17 8Q21 12 17 16M20 5Q26 12 20 19"/></svg><span>Sound on</span></button><button id=light aria-pressed=true><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4"/></svg><span>Light on</span></button></header>
+<p id="intro"><span>Incoming Technology Intern at Capital One · S27</span>
+<a href="https://muzaffarkhaydarov.com/resume">Resume</a>
+<a href="https://github.com/mountstorm">GitHub</a></p>
+<main><div id=frame><div class="coords ranks" aria-hidden=true><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="coords files" aria-hidden=true><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div><div class=horse id=horse style="visibility:hidden"><span class="piece white" data-face="♘">♞</span><span class=badge role=img hidden id=badge></span></div><div id=hint hidden>Click to play the first move</div></div><article id=info aria-live=off><h1 class=full>Muzaffar Khaydarov</h1><ul><li>Computer science at Ole Miss. 3.89 GPA, Honors College.</li><li>Review 300+ Java programs a week for 49+ students.</li><li>Programmed robot arms to handle lab vials.</li><li>Led 4 hands-on AWS sessions for 16 members.</li><li>Shipped 4 production tools at C Spire.</li><li>Measured all 367 ways to split a neural network.</li><li>Cut Xarita’s first border load from 11.4s to 0.74s.</li><li>Incoming Technology Intern at Capital One · S27</li></ul><p><a href="/projects">Projects</a> · <a href="/resume">Resume</a> · <a href="/contact">Contact</a></p></article></main>
+<footer><button id=prev>Previous</button><span id=count></span><button id=replay>Replay</button><button id=next>Next</button></footer>
+<script>
+const $=id=>document.getElementById(id)
+// Every game is real (pgnmentor.com). Labels are checked with Stockfish and Chessy's win-probability rules:
+// Best = the engine's choice or as good, Great = the only good move, Excellent = loses up to 2 points, Good = 2 to 5.
+// Brilliant = a queen sacrifice that forces mate (Chessy itself skips this one when the position is already winning).
+const games=[["Kasimdzhanov – Perez Garcia","2009","18. Nxc6","e5c6","r2qnr1k/pp2bppp/2b1p2B/4N3/Pn1P4/1BN3Q1/1P3PPP/2RR2K1","r2qnr1k/pp2bppp/2N1p2B/8/Pn1P4/1BN3Q1/1P3PPP/2RR2K1",["d8","e7","b4","a7"]],
+["Ivanchuk – Firouzja","2020","15. Nd5","c3d5","r4rk1/1bq1bpp1/pp1p1n1p/4p3/P1B1P3/1NN5/1PP1QPPP/R2R2K1","r4rk1/1bq1bpp1/pp1p1n1p/3Np3/P1B1P3/1N6/1PP1QPPP/R2R2K1",["c7","e7","f6","b6"]],
+["Giri – Nepomniachtchi","2025","19... Nxc3","d5c3","r3qrk1/p1p1bpp1/1pb1p2p/n2nP3/2pPN3/P1N3P1/1P1BQPBP/1R1R2K1","r3qrk1/p1p1bpp1/1pb1p2p/n3P3/2pPN3/P1n3P1/1P1BQPBP/1R1R2K1",["e2","b1","d1","e4"]],
+["Praggnanandhaa – Caruana","2023","21. Nxg6+","e5g6","4rk2/1p1nqppp/p3pnb1/4N3/8/Q3P1P1/PP2BPP1/2RN2K1","4rk2/1p1nqppp/p3pnN1/8/8/Q3P1P1/PP2BPP1/2RN2K1",["f8","e7"]],
+["Le Tuan Minh – Nakamura","2024","30... Nxf1+","d2f1","4r3/1p2r1kp/p2p1qp1/P1pP1p2/2P2R2/6QP/1PBn2PK/5R2","4r3/1p2r1kp/p2p1qp1/P1pP1p2/2P2R2/6QP/1PB3PK/5n2",["h2","g3"]],
+["Caruana – Novosel","2024","30. Nf6+","h5f6","3r2k1/2R2p1q/1p2p1np/p6N/6PP/PP2P3/5P2/2R3K1","3r2k1/2R2p1q/1p2pNnp/p7/6PP/PP2P3/5P2/2R3K1",["g8","h7"]],
+["Gukesh – Caruana","2025","28. Ne7+","d5e7","2r2rk1/6p1/p4n2/1ppN1q1p/7P/1P2P1P1/P4P2/2RR2K1","2r2rk1/4N1p1/p4n2/1pp2q1p/7P/1P2P1P1/P4P2/2RR2K1",["g8","f5","c8"]],
+["Kasimdzhanov – Najer","2014","22. Nxf6+","h5f6","4r1k1/2bqn1B1/1pn2r2/p1p4N/2Pp4/PP1P2P1/5PBP/R2bR1K1","4r1k1/2bqn1B1/1pn2N2/p1p5/2Pp4/PP1P2P1/5PBP/R2bR1K1",["g8","d7","e8"]],
+["Reshevsky – Fischer","1961","29... Ne2+","f4e2","r4rk1/2p3b1/3p3p/p1PPp3/4Nn2/P5Q1/3B2PP/2R3K1","r4rk1/2p3b1/3p3p/p1PPp3/4N3/P5Q1/3Bn1PP/2R3K1",["g1","g3","c1"]],
+["Hou Yifan – Caruana","2017","42... Nf3+","h4f3","4b1rk/8/pp1p3p/2pP1p2/2P1pPqn/8/PP1RR1PK/3BQ1B1","4b1rk/8/pp1p3p/2pP1p2/2P1pPq1/5n2/PP1RR1PK/3BQ1B1",["h2","e1","d2","g1"]],
+["Ivanchuk – Svidler","2008","22... Nxf3+","e5f3","r3r1k1/1q1bbpp1/3p1n2/1p2n1B1/p2pP3/5NNP/PPBQ1PP1/2R1R1K1","r3r1k1/1q1bbpp1/3p1n2/1p4B1/p2pP3/5nNP/PPBQ1PP1/2R1R1K1",["g1","d2","e1","g5"]],
+["Terry – Nepomniachtchi","2025","33. Ne6+","d4e6","5rb1/pp4k1/7p/6b1/3Npq2/7Q/PP2B2P/3R3K","5rb1/pp4k1/4N2p/6b1/4pq2/7Q/PP2B2P/3R3K",["g7","f4","f8","g5"]],
+["MacConnel – Morphy","1849","23... Nf2#","h3f2","r4rk1/p7/4b2p/3p1pp1/2P2p2/7n/PPQN2PP/R1B3RK","r4rk1/p7/4b2p/3p1pp1/2P2p2/8/PPQN1nPP/R1B3RK",["h1","f2"],"22... Qg1+!!"],
+["Timman – Short","1990","30. Nf7#","h6f7","6rk/2pRP1pp/2p4N/p4p2/6n1/q5P1/P3PP1P/6K1","6rk/2pRPNpp/2p5/p4p2/6n1/q5P1/P3PP1P/6K1",["h8","f7"],"29. Qg8+!!"],
+["Andreikin – Carlsen","2024","30... Nxf2#","h3f2","5rk1/2p1bpp1/4p3/3P1P1p/2N5/7n/1B3QBP/6RK","5rk1/2p1bpp1/4p3/3P1P1p/2N5/8/1B3nBP/6RK",["h1","f2"],"28... Qg1+!!"]]
+const opening={"game":"Berryman – Straat · Hastings 1919","facts":[[0,"Computer science at Ole Miss. 3.89 GPA, Honors College."],[4,"Review 300+ Java programs a week for 49+ students."],[10,"Programmed robot arms to handle lab vials."],[12,"Led 4 hands-on AWS sessions for 16 members."],[16,"Shipped 4 production tools at C Spire."],[20,"Measured all 367 ways to split a neural network."],[22,"Cut Xarita’s first border load from 11.4s to 0.74s."],[24,"Incoming Technology Intern at Capital One · S27"]],"line":[["e4","e2e4","rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR","Best"],["e5","e7e5","rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR"],["Nf3","g1f3","rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","Best"],["Nc6","b8c6","r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R"],["Bb5","f1b5","r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R","Best"],["a6","a7a6","r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R"],["Ba4","b5a4","r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R","Best"],["Nf6","g8f6","r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R"],["O-O","e1g1","r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1","Best"],["Nxe4","f6e4","r1bqkb1r/1ppp1ppp/p1n5/4p3/B3n3/5N2/PPPP1PPP/RNBQ1RK1"],["Re1","f1e1","r1bqkb1r/1ppp1ppp/p1n5/4p3/B3n3/5N2/PPPP1PPP/RNBQR1K1","Excellent"],["Nc5","e4c5","r1bqkb1r/1ppp1ppp/p1n5/2n1p3/B7/5N2/PPPP1PPP/RNBQR1K1"],["Nc3","b1c3","r1bqkb1r/1ppp1ppp/p1n5/2n1p3/B7/2N2N2/PPPP1PPP/R1BQR1K1","Excellent"],["Nxa4","c5a4","r1bqkb1r/1ppp1ppp/p1n5/4p3/n7/2N2N2/PPPP1PPP/R1BQR1K1"],["Nxe5","f3e5","r1bqkb1r/1ppp1ppp/p1n5/4N3/n7/2N5/PPPP1PPP/R1BQR1K1","Great"],["Nxe5","c6e5","r1bqkb1r/1ppp1ppp/p7/4n3/n7/2N5/PPPP1PPP/R1BQR1K1"],["Rxe5+","e1e5","r1bqkb1r/1ppp1ppp/p7/4R3/n7/2N5/PPPP1PPP/R1BQ2K1","Great"],["Be7","f8e7","r1bqk2r/1pppbppp/p7/4R3/n7/2N5/PPPP1PPP/R1BQ2K1"],["Nd5","c3d5","r1bqk2r/1pppbppp/p7/3NR3/n7/8/PPPP1PPP/R1BQ2K1","Great"],["O-O","e8g8","r1bq1rk1/1pppbppp/p7/3NR3/n7/8/PPPP1PPP/R1BQ2K1"],["Nxe7+","d5e7","r1bq1rk1/1pppNppp/p7/4R3/n7/8/PPPP1PPP/R1BQ2K1","Great"],["Kh8","g8h8","r1bq1r1k/1pppNppp/p7/4R3/n7/8/PPPP1PPP/R1BQ2K1"],["Qh5","d1h5","r1bq1r1k/1pppNppp/p7/4R2Q/n7/8/PPPP1PPP/R1B3K1","Best"],["d6","d7d6","r1bq1r1k/1pp1Nppp/p2p4/4R2Q/n7/8/PPPP1PPP/R1B3K1"],["Qxh7+","h5h7","r1bq1r1k/1pp1NppQ/p2p4/4R3/n7/8/PPPP1PPP/R1B3K1","Brilliant"],["Kxh7","h8h7","r1bq1r2/1pp1Nppk/p2p4/4R3/n7/8/PPPP1PPP/R1B3K1"],["Rh5#","e5h5","r1bq1r2/1pp1Nppk/p2p4/7R/n7/8/PPPP1PPP/R1B3K1","Best"]]}
+const chapters=[
+['Relative fork','Projects','Good','✓','#598b36',[0,1,2],[
+ ['Chessy','A free chess game review that rates every move with Stockfish.','https://chessy-review.vercel.app'],
+ ['Xarita','An interactive atlas of 5,000 years of borders, built with my brother.','https://www.xarita-learn.online'],
+ ['ValueStop','Finds the cheapest grocery trip near you. 100 active users, 20 paying.','https://valuestop.vercel.app'],
+ ['UCL Predictor','Champions League odds from 50,000 simulated seasons.','https://ucl-2026-27-odds.vercel.app']]],
+['Royal fork','Work','Excellent','👍','#417b56',[3,4,5],[
+ ['Capital One','Incoming Technology Internship Program intern in McLean, Virginia, for summer 2027.'],
+ ['C Spire','I automated billing work with Python, Perl, KornShell and SQL. It saved 30 minutes a day and cleared 100+ harmless payment errors a week. Return offer.']]],
+['Family fork','Academia','Great','!','#4078ae',[6,7,8],[
+ ['Distributed AI','I tested 367 ways to split a neural network across machines. Only 16 passed a single tensor.'],
+ ['Robotics','In my first semester, I programmed industrial robot arms for pharmaceutical research.'],
+ ['Teaching assistant','I help students debug Python and Java programs and give feedback on their code.']]],
+['German fork','Education','Best','★','#618b38',[9,10,11],[
+ ['3.89 GPA','I study computer science at Ole Miss. My coursework includes Database Systems, Operating Systems and Computer Security.'],
+ ['Honors College','I’m part of the Sally McDonnell Barksdale Honors College at the University of Mississippi.'],
+ ['AWS technical lead','I serve as technical lead for the AWS Student Builders Club at Ole Miss.'],
+ ['Mathematics minor','I’m pursuing a mathematics minor alongside my computer security emphasis.']]],
+['Smothered mate','Your move.','Brilliant','!!','#128b84',[12,13,14],[
+ ['Email me','mkhaydar@go.olemiss.edu','mailto:mkhaydar@go.olemiss.edu'],
+ ['Play a game','Invite me to a chess game','https://www.chess.com/member/mountstorm']]]]
+const grades=Object.fromEntries(chapters.map(c=>[c[2],c]))
+const chars='kqrbnp',dark='♚♛♜♝♞♟',white='♔♕♖♗♘♙',names=['king','queen','rook','bishop','knight','pawn']
+const thumb='<svg width="67%" height="67%" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="10" width="4" height="11" rx="1"/><path d="M8 10c3-2 5-5 5-8 0-1 3-1 3 2v4h4c2 0 3 1 2.5 3.2l-2 7.6c-.4 1.4-1.5 2.2-3 2.2H8Z"/></svg>'
+const links=[...document.querySelectorAll('nav a')],info=$('info'),horse=$('horse'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const variants=[0,0,0,0,0]
+let current=null,goal=null,variation=0,busy=false,queue=null,chosen=-1,board,run=0,timer
+const game=()=>games[chapters[current][5][variation]]
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)),within=(p,ms)=>Promise.race([p,sleep(ms)])
+// phones and tablets scroll the page; larger screens step between boards
+const scrolls=()=>getComputedStyle(document.documentElement).overflowY!=='hidden'
+const portrait=()=>getComputedStyle(info.parentNode).display==='flex'
+const store=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}}
+const route=()=>links.findIndex(a=>a.hash===location.hash)
+const expand=fen=>fen.replaceAll('/','').replace(/[1-8]/g,x=>'.'.repeat(+x))
+const index=sq=>(8-Number(sq[1]))*8+sq.charCodeAt(0)-97
+const point=sq=>({left:(sq.charCodeAt(0)-97)*12.5+'%',top:(8-Number(sq[1]))*12.5+'%'})
+const figure=san=>san.replace(/^[KQRBN]/,c=>white['KQRBN'.indexOf(c)])
+
+/* sound: chosen by the move's notation, only ever played as a piece lands */
+let enabled=store('sound')!=='off',audio,decoded
+const clips={},raw=Object.fromEntries(['move','capture','check','mate'].map(k=>[k,fetch('/knight/'+k+'.wav').then(r=>r.arrayBuffer())]))
+const kind=san=>san.endsWith('#')?'mate':san.endsWith('+')?'check':san.includes('x')?'capture':'move'
+function wake(){
+ if(!audio){
+  const Audio=window.AudioContext||window.webkitAudioContext
+  if(!Audio)return Promise.resolve()
+  audio=new Audio()
+  decoded=Promise.all(Object.keys(raw).map(async k=>{clips[k]=await audio.decodeAudioData(await raw[k])})).catch(()=>{})
+ }
+ return audio.state==='running'?decoded:Promise.all([audio.resume().catch(()=>{}),decoded])
+}
+function clickSound(san){
+ const clip=clips[kind(san)]
+ if(!enabled||audio?.state!=='running'||!clip)return
+ const source=audio.createBufferSource();source.buffer=clip;source.connect(audio.destination);source.start()
+}
+for(const event of ['pointerdown','pointerup','touchend','keydown','click'])addEventListener(event,()=>{if(enabled&&audio?.state!=='running')wake()},{capture:true,passive:true})
+function showSound(){
+ $('sound').lastElementChild.textContent=enabled?'Sound on':'Sound off'
+ $('sound').setAttribute('aria-pressed',enabled)
+ $('wave').setAttribute('d',enabled?'M17 8Q21 12 17 16M20 5Q26 12 20 19':'M17 9L23 15M23 9L17 15')
+}
+$('sound').onclick=()=>{enabled=!enabled;store('sound',enabled?'on':'off');showSound();if(enabled)wake()}
+showSound()
+
+function showLight(){
+ const on=!document.body.classList.contains('night')
+ $('light').setAttribute('aria-pressed',on);$('light').lastElementChild.textContent=on?'Light on':'Light off'
+}
+$('light').onclick=()=>{store('theme',document.body.classList.toggle('night')?'dark':'light');showLight()}
+showLight()
+
+/* first move: with sound if the browser allows it, otherwise wait for a click, silently after 4 seconds */
+let first=true,skip
+async function ready(){
+ if(!first)return
+ first=false
+ if(!enabled)return
+ await within(wake(),900)
+ if(!audio||audio.state==='running')return
+ document.body.classList.add('waiting');$('hint').textContent='Click to play the first move';$('hint').hidden=false
+ const gesture=await new Promise(done=>{
+  const end=skip=v=>{clearTimeout(t);skip=null;removeEventListener('click',click,true);removeEventListener('keydown',key,true);document.body.classList.remove('waiting');$('hint').hidden=true;done(v)}
+  const click=()=>end(true)
+  const key=e=>{
+   if(['Shift','Control','Alt','Meta','CapsLock'].includes(e.key)||e.metaKey||e.ctrlKey||e.altKey)return
+   if(e.key!=='Tab'&&!(e.target.closest?.('a,button')&&(e.key==='Enter'||e.key===' '))){e.preventDefault();e.stopImmediatePropagation()}
+   end(true)
+  }
+  const t=setTimeout(()=>end(false),4000)
+  addEventListener('click',click,true);addEventListener('keydown',key,true)
+ })
+ if(gesture&&enabled)await within(wake(),500)
+}
+
+/* boards */
+const pieceHTML=v=>{const h=chars.indexOf(v.toLowerCase()),w=v!==v.toLowerCase();return '<span class="piece '+(w?'white':'')+'" data-face="'+(w?white:dark)[h]+'">'+dark[h]+'</span>'}
+const badgeHTML=c=>c[2]==='Excellent'?thumb:c[3]
+function draw(fen,{hide,lit=[],targets=[]}={}){
+ const b=document.createElement('div');b.className='board'
+ ;[...expand(fen)].forEach((v,n)=>{
+  const f=n%8,r=8-(n>>3),sq='abcdefgh'[f]+r,j=targets.indexOf(sq),cell=document.createElement(j>=0?'button':'div')
+  cell.className='cell'+((r+f)%2?' dark':'')+(lit.includes(sq)?' landing':'')
+  if(v!=='.'&&sq!==hide)cell.innerHTML=pieceHTML(v)
+  if(j>=0){
+   cell.classList.add('target');cell.dataset.j=j
+   cell.setAttribute('aria-label',names[chars.indexOf(v.toLowerCase())]+' '+sq+', '+chapters[current][6][j][0])
+   cell.onclick=()=>detail(j,true);cell.onmouseenter=()=>pick(j)?.classList.add('on');cell.onmouseleave=()=>pick(j)?.classList.toggle('on',chosen===j)
+  }
+  b.append(cell)
+ })
+ $('frame').prepend(b);return b
+}
+const pick=j=>$('pick'+j),square=j=>board.querySelector('[data-j="'+j+'"]')
+function describe(j){
+ const desc=$('description');desc.replaceChildren()
+ if(j<0)return
+ const [,text,url]=chapters[current][6][j]
+ const link=url&&Object.assign(document.createElement('a'),{href:url,className:'open',textContent:current===4?text:'Open'})
+ if(url?.startsWith('https')){link.target='_blank';link.rel='noopener noreferrer'}
+ if(current===4)return desc.append(link)
+ desc.append(text)
+ if(link){link.setAttribute('aria-label','Open '+chapters[current][6][j][0]);desc.append(' ',link)}
+}
+function detail(j,fromBoard){
+ if(busy)return
+ chosen=chosen===j?-1:j
+ game()[6].forEach((_,k)=>{const on=k===chosen;square(k).classList.toggle('chosen',on);square(k).classList.remove('preview');pick(k).classList.toggle('on',on);for(const el of [square(k),pick(k)])el.setAttribute('aria-pressed',on)})
+ describe(chosen)
+ if(fromBoard&&chosen>=0&&scrolls())$('description').scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'})
+}
+// Hold the panel still when a description opens, so a second click never lands on the next row.
+function pin(){
+ info.style.marginTop=info.style.alignSelf=''
+ if(scrolls())return
+ const room=info.parentNode.clientHeight
+ let closed=info.offsetHeight,open=closed
+ if(current>=0){describe(-1);closed=open=info.offsetHeight;chapters[current][6].forEach((_,j)=>{describe(j);open=Math.max(open,info.offsetHeight)});describe(chosen)}
+ info.style.alignSelf='start';info.style.marginTop=Math.max(0,Math.min((room-closed)/2,room-open))+'px'
+}
+addEventListener('resize',pin);document.fonts.ready.then(pin)
+function summary(){
+ chosen=-1;info.classList.remove('opening','hinted')
+ const [fork,title,grade,,,ids,items]=chapters[current],g=game(),fen=expand(g[5])
+ info.innerHTML='<small>'+fork+' · '+grade+'</small><h1>'+title+'</h1>'+g[6].map((sq,j)=>{const p=fen[index(sq)];return '<button class=pick id=pick'+j+' aria-pressed=false><span class=key>'+(p===p.toLowerCase()?dark:white)[chars.indexOf(p.toLowerCase())]+'</span>'+items[j][0]+'<i>'+sq+'</i></button>'}).join('')+'<div id=description></div><div id=meta>'+(current===4?'<p>Email is the best way to reach me at <a href="mailto:mkhaydar@go.olemiss.edu">mkhaydar@go.olemiss.edu</a>. You can also find me on LinkedIn as <a href="https://www.linkedin.com/in/muzaffar-/" target="_blank" rel="noopener noreferrer">muzaffar-</a>.</p>':'')+'<div class=gamebar><span class=move>'+g[2].replace('N',g[2].includes('...')?'♞':'♘')+'</span><button id=game>Another game · '+(variation+1)+'/3</button></div><div class=caption>'+g[0]+' · '+g[1]+(g[7]?' · after '+g[7]:'')+'</div></div>'
+ g[6].forEach((_,j)=>{pick(j).onclick=()=>detail(j);pick(j).onmouseenter=()=>board.querySelector('[data-j="'+j+'"]')?.classList.add('preview');pick(j).onmouseleave=()=>board.querySelector('[data-j="'+j+'"]')?.classList.remove('preview')})
+ $('game').onclick=()=>travel(current,{v:(variation+1)%ids.length});info.scrollTop=0
+ pin()
+}
+const slide={duration:410,easing:'cubic-bezier(.55,0,.25,1)'}
+function swap(old,dir){
+ old.animate([{transform:'none'},{transform:'translateY('+(-dir*125)+'%) scale(.75)',opacity:0}],slide).finished.then(()=>old.remove())
+ return board.animate([{transform:'translateY('+(dir*125)+'%) scale(.75)',opacity:0},{transform:'none'}],slide).finished
+}
+async function travel(i,{v,replay=false,push=true}={}){
+ if(i<-1||i>4)return
+ goal=i
+ skip?.()
+ if(busy){queue=[i,{v,replay,push}];return}
+ run++;clearTimeout(timer)
+ const old=board,dir=current!==null&&i<current?-1:1,from=current>=0&&current!==null?{left:horse.style.left,top:horse.style.top}:{left:'43.75%',top:'43.75%'}
+ const hash=i<0?'':links[i].hash
+ if(push&&location.hash!==hash)history.pushState(null,'',hash||location.pathname)
+ if(old&&scrolls())scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'})
+ current=i
+ links.forEach((link,n)=>{if(i===n)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')})
+ $('prev').disabled=i<0;$('next').disabled=i===4;$('count').textContent=i<0?'Opening':(i+1)+' / 5';$('badge').hidden=$('hint').hidden=true
+ info.ariaLive=i<0?'off':'polite'
+ if(i<0)return playOpening(replay?old?.remove():old,dir)
+ variation=v??variants[i];variants[i]=variation;busy=true
+ const g=game(),a=point(g[3].slice(0,2)),z=point(g[3].slice(2)),c=chapters[i],black=g[2].includes('...')
+ document.body.style.setProperty('--tone',c[4]);horse.style.visibility=''
+ horse.firstElementChild.classList.toggle('white',!black);horse.firstElementChild.dataset.face=black?'♞':'♘'
+ board=draw(g[4],{hide:g[3].slice(0,2)});summary()
+ if(old&&!replay&&!reduce.matches){swap(old,dir);await horse.animate([from,{left:'43%',top:'37%',transform:'scale(1.48) rotate(-9deg)'},a],slide).finished}
+ else old?.remove()
+ Object.assign(horse.style,a)
+ if(first)info.classList.add('hinted')
+ await ready()
+ if(!queue){
+  Object.assign(horse.style,z)
+  if(!reduce.matches)await horse.animate([a,{left:(parseFloat(a.left)+parseFloat(z.left))/2+'%',top:(parseFloat(a.top)+parseFloat(z.top))/2-10+'%',transform:'scale(1.25)'},z],{duration:350,easing:'ease-in-out'}).finished
+  clickSound(g[2])
+  board.remove();board=draw(g[5],{hide:g[3].slice(2),lit:[g[3].slice(2)],targets:g[6]})
+  const badge=$('badge');badge.setAttribute('aria-label',c[2]);badge.innerHTML=badgeHTML(c);badge.hidden=false
+  if(!reduce.matches)badge.animate([{transform:'scale(0)'},{transform:'scale(1.17)'},{transform:'scale(1)'}],{duration:280})
+ }
+ busy=false
+ if(queue){const q=queue;queue=null;travel(...q)}
+}
+
+/* opening: a real Ruy López, one fact about me per highlighted move */
+const start='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR',line=opening.line
+const number=n=>(n>>1)+1+(n%2?'... ':'. ')
+function show(n,animate){
+ const [san,uci,fen,label]=line[n],from=uci.slice(0,2),to=uci.slice(2,4),c=label&&grades[label]
+ document.body.style.setProperty('--tone',c?c[4]:'var(--mute)')
+ board?.remove();board=draw(fen,{lit:[from,to]})
+ const cell=board.children[index(to)],piece=cell.firstChild
+ const land=()=>{
+  if(c){
+   cell.classList.add('spot')
+   cell.insertAdjacentHTML('beforeend','<span class=badge role=img aria-label="'+label+'">'+badgeHTML(c)+'</span>')
+   if(!reduce.matches)cell.lastChild.animate([{transform:'scale(0)'},{transform:'scale(1.17)'},{transform:'scale(1)'}],{duration:220})
+  }
+  const fact=opening.facts.find(f=>f[0]===n)
+  if(n===line.length-1)$('hint').hidden=true
+  else if(fact&&portrait()){$('hint').textContent=fact[1];$('hint').hidden=false}
+  $('played').textContent=number(n)+figure(san)
+  $('now').textContent=n===line.length-1?'Checkmate · 1–0':c?'Ruy López · '+label:'Ruy López'
+  document.querySelectorAll('#facts li').forEach(li=>{if(+li.dataset.n<=n)li.classList.remove('later');li.firstChild.classList.toggle('on',+li.dataset.n===n)})
+ }
+ if(!animate||reduce.matches){land();return Promise.resolve()}
+ cell.style.zIndex=6
+ const a=index(from),b=index(to)
+ return piece.animate([{transform:'translate('+(a%8-b%8)*100+'%,'+((a>>3)-(b>>3))*100+'%)'},{transform:'none'}],{duration:190,easing:'ease-in-out'}).finished.then(()=>{cell.style.zIndex='';land()})
+}
+async function playOpening(old,dir){
+ const id=run,live=()=>id===run
+ horse.style.visibility='hidden';document.body.style.setProperty('--tone',chapters[0][4])
+ info.classList.add('opening');info.classList.remove('hinted');if(first)info.classList.add('hinted')
+ info.innerHTML='<small id=now>Ruy López</small><h1 class=full>Muzaffar Khaydarov</h1><ol id=facts>'+opening.facts.map(([n,text])=>{
+  const [san,,,label]=line[n];return '<li class=later data-n='+n+'><button style="--mark:'+grades[label][4]+'"><span class=key>'+(/^[KQRBN]/.test(san)?white['KQRBN'.indexOf(san[0])]:white[5])+'</span>'+text+'<i>'+san+'<b>'+label+'</b></i></button></li>'}).join('')+'</ol><div class=gamebar><span class=move id=played>White to move</span><button id=game>Show all</button></div><div class=caption>'+opening.game+'</div>'
+ pin()
+ board=draw(start)
+ const finish=()=>{run++;clearTimeout(timer);show(line.length-1);done()}
+ const done=()=>{$('game').textContent='Play again';$('game').onclick=()=>travel(-1,{replay:true})}
+ $('game').onclick=finish
+ document.querySelectorAll('#facts button').forEach(b=>b.onclick=()=>{
+  const n=+b.parentNode.dataset.n;run++;clearTimeout(timer);done();const mine=run
+  document.querySelectorAll('#facts li').forEach(li=>li.classList.remove('later'))
+  show(n,true).then(()=>{if(run===mine)clickSound(line[n][0])})
+ })
+ if(old&&!reduce.matches)await swap(old,dir);else old?.remove()
+ if(!live())return
+ if(reduce.matches){first=false;return finish()}
+ await ready()
+ for(let n=0;n<line.length;n++){
+  if(!live())return
+  await show(n,true)
+  if(!live())return
+  clickSound(line[n][0])
+  const fact=opening.facts.some(f=>f[0]===n)
+  await new Promise(r=>{timer=setTimeout(r,fact?1050:n<10?120:240)})
+ }
+ if(live())done()
+}
+
+/* moving between boards */
+const step=d=>travel(goal+d)
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('replay').onclick=()=>travel(current,{replay:true})
+$('name').onclick=()=>travel(-1,{replay:current===-1})
+for(const event of ['popstate','hashchange'])addEventListener(event,()=>{if(route()!==goal)travel(route(),{push:false})})
+let last=0,dist=0,y,sign=0,locked=false
+addEventListener('wheel',e=>{
+ if(e.ctrlKey||scrolls())return
+ const dy=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY
+ if(!dy)return
+ if(info.contains(e.target)&&info.scrollHeight>info.clientHeight+1&&((dy>0&&info.scrollTop+info.clientHeight<info.scrollHeight-1)||(dy<0&&info.scrollTop>1)))return
+ e.preventDefault()
+ const now=performance.now(),dir=Math.sign(dy)
+ if(now-last>135||dir!==sign){locked=false;dist=0}
+ last=now;sign=dir;if(locked)return
+ dist+=Math.abs(dy)*(e.deltaMode?36:1)
+ if(dist>=32){locked=true;step(dir)}
+},{passive:false})
+addEventListener('touchstart',e=>y=e.touches[0].clientY,{passive:true})
+addEventListener('touchend',e=>{const d=y-e.changedTouches[0].clientY;if(!scrolls()&&Math.abs(d)>50)step(Math.sign(d))})
+addEventListener('keydown',e=>{
+ if(e.repeat||e.metaKey||e.altKey||e.ctrlKey)return
+ if(e.key==='Escape'&&chosen>=0)detail(chosen)
+ const vertical=scrolls()?[]:['ArrowDown','PageDown','ArrowUp','PageUp']
+ if(!['ArrowRight','ArrowLeft',...vertical].includes(e.key))return
+ e.preventDefault();step(/Right|Down/.test(e.key)?1:-1)
+})
+travel(route(),{push:false})
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script><script defer src="/_vercel/speed-insights/script.js"></script>
+</body></html>

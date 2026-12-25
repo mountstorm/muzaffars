@@ -7,7 +7,7 @@ import { SITE } from '@/lib/site';
 export const metadata = pageMetadata({
   title: 'Contact',
   description:
-    'Get in touch — email, GitHub or LinkedIn. Currently seeking a Summer 2027 software engineering internship.',
+    'Get in touch — email, GitHub or LinkedIn.',
   path: '/contact',
   og: 'contact'
 });

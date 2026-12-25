@@ -68,7 +68,7 @@ export default function AboutPage() {
               {[
                 ['Degree', 'B.S. Computer Science'],
                 ['Minor', 'Mathematics'],
-                ['GPA', '3.87 / 4.0'],
+                ['GPA', '3.89 / 4.0'],
                 ['Honors', 'Barksdale, top 5%'],
                 ['Based in', education.location],
                 ['Graduating', 'May 2028']

@@ -9,8 +9,8 @@ export const SITE = {
   github: 'https://github.com/mountstorm',
   linkedin: 'https://www.linkedin.com/in/muzaffar-',
   location: 'Oxford, MS',
-  // Shown above the fold and on /resume. Update when the search changes.
-  availability: 'Seeking SWE internship, Summer 2027 — available May–Aug, open to relocation.'
+  // Shown on /resume and in the homepage intro (public/knight/index.html).
+  availability: 'Incoming Technology Intern at Capital One · S27'
 } as const;
 
 /** Absolute URL for a site-relative path. */

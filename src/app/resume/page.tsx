@@ -17,7 +17,7 @@ const RESUME_PATH = '/Muzaffar-Khaydarov-Resume.pdf';
 export const metadata = pageMetadata({
   title: 'Resume',
   description:
-    'Summer 2026 Software Engineering Intern at C Spire with a return offer, and distributed AI researcher at Ole Miss. Production Python, KornShell and Django billing systems, 3.87 GPA.',
+    'Summer 2026 Software Engineering Intern at C Spire with a return offer, and distributed AI researcher at Ole Miss. Production Python, KornShell and Django billing systems, 3.89 GPA.',
   path: '/resume',
   og: 'resume'
 });
