@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = { title: 'Page not found' };
+export const metadata: Metadata = { title: 'Page not found · Muzaffar Khaydarov' };
 
 // "404" drawn in knights on the homepage's hatched board.
 const ROWS = [
@@ -16,9 +16,10 @@ const ROWS = [
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;1,400&family=Grenze+Gotisch:wght@500&display=swap');
 @font-face{font-family:Chess;src:url(/knight/pieces.ttf)}
-body:has(.lost)>header,body:has(.lost)>footer,body:has(.lost)>.ambient{display:none}
+:root{color-scheme:light}
+body{margin:0;background:#FAF6ED}
+.lost,.lost *{box-sizing:border-box}
 .lost{--paper:#FAF6ED;--line:#00040D;--hatch:#48494F;--size:min(100vw - 40px,860px,max(320px,(100dvh - 275px)*1.857));min-height:100dvh;display:flex;flex-direction:column;background:var(--paper);color:var(--line);font:20px/1.3 Alegreya,Georgia,serif}
-.dark .lost{--paper:#00040D;--line:#FAF6ED;--hatch:#C4C1BA}
 .lost a{color:inherit;text-underline-offset:5px}
 .lost .who{align-self:flex-start;padding:22px 5vw;font-size:clamp(22px,2.3vw,36px);line-height:1;letter-spacing:-.02em;text-decoration:none}
 .lost .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:0 20px 48px;text-align:center}
